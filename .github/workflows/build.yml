@@ -57,8 +57,8 @@ jobs:
           java-version: '8'
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '4.10.3'
-      - run: gradle build --stacktrace
+          gradle-version: '4.9'
+      - run: gradle build
       - uses: actions/upload-artifact@v4
         with:
           name: zaminbuyerultra-jar
