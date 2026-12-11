@@ -6,6 +6,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o "*.zip"
+      - name: Fix source
+        run: |
+          sed -i 's/TextFormatting.WHITE + l.x/TextFormatting.WHITE + "" + l.x/g' src/main/java/ir/arm/zaminbuyer/ZaminCommand.java
       - name: Fix build.gradle
         run: |
           cat > build.gradle <<'EOF'
